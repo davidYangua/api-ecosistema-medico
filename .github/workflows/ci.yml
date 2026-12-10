@@ -29,14 +29,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - name: Verificar estructura y proyectos TS
         run: |
           if [ -f "package.json" ]; then
-            corepack enable
-            pnpm install --no-frozen-lockfile
-            pnpm run lint --if-present
-            pnpm run typecheck --if-present
-            pnpm run test --if-present
+            npm install
+            npm run lint --if-present
+            npm run typecheck --if-present
+            npm run test --if-present
           else
             echo "Estructura de carpetas lista; pendiente package.json raíz del equipo."
           fi
