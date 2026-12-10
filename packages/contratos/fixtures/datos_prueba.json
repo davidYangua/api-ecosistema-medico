@@ -1,0 +1,133 @@
+{
+  "residentes": [
+    {
+      "id": "res-001",
+      "nombre": "Rosa Elena Morales",
+      "edad": 78,
+      "habitacion": "104-A",
+      "preferencias_voz": {
+        "velocidad": 0.9,
+        "tono": "calido"
+      },
+      "activo": true
+    },
+    {
+      "id": "res-002",
+      "nombre": "Héctor Armando Paz",
+      "edad": 82,
+      "habitacion": "108-B",
+      "preferencias_voz": {
+        "velocidad": 0.85,
+        "tono": "neutro"
+      },
+      "activo": true
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "usr-001",
+      "nombre": "Laura Méndez",
+      "email": "laura.mendez@centro-demo.org",
+      "rol": "cuidador",
+      "residentes_asignados_ids": ["res-001", "res-002"]
+    },
+    {
+      "id": "usr-002",
+      "nombre": "Martín Morales",
+      "email": "martin.familia@ejemplo.org",
+      "rol": "familiar",
+      "residentes_asignados_ids": ["res-001"]
+    }
+  ],
+  "agenda": [
+    {
+      "id": "age-001",
+      "residente_id": "res-001",
+      "titulo": "Enalapril 10 mg",
+      "categoria": "medicacion",
+      "hora_programada": "13:00",
+      "dosis": "1 comprimido con el almuerzo",
+      "completado": false
+    },
+    {
+      "id": "age-002",
+      "residente_id": "res-002",
+      "titulo": "Taller de memoria y lectura",
+      "categoria": "actividad",
+      "hora_programada": "16:30",
+      "completado": true
+    }
+  ],
+  "alertas": [
+    {
+      "id": "ale-001",
+      "residente_id": "res-001",
+      "tipo": "sos",
+      "severidad": "critica",
+      "estado": "activa",
+      "mensaje": "Pedido de ayuda por voz desde habitación 104-A",
+      "creada_en": "2026-12-10T10:35:00Z"
+    }
+  ],
+  "signos_vitales": [
+    {
+      "id": "sig-001",
+      "residente_id": "res-001",
+      "frecuencia_cardiaca_bpm": 72,
+      "presion_sistolica": 124,
+      "presion_diastolica": 78,
+      "saturacion_oxigeno": 97,
+      "temperatura_c": 36.6,
+      "registrado_en": "2026-12-10T08:15:00Z"
+    }
+  ],
+  "tests": [
+    {
+      "id": "tst-001",
+      "residente_id": "res-001",
+      "tipo_test": "GDS-15",
+      "puntaje": 3,
+      "puntaje_maximo": 15,
+      "interpretacion": "Sin indicadores de depresión",
+      "realizado_en": "2026-12-08T11:00:00Z"
+    },
+    {
+      "id": "tst-002",
+      "residente_id": "res-002",
+      "tipo_test": "Pfeiffer",
+      "puntaje": 2,
+      "puntaje_maximo": 10,
+      "interpretacion": "Funcionamiento cognitivo intacto",
+      "realizado_en": "2026-12-09T11:30:00Z"
+    }
+  ],
+  "dispositivos": [
+    {
+      "id": "dis-001",
+      "nombre": "Tablet Habitación 104-A",
+      "tipo": "tablet",
+      "ubicacion": "Habitación 104-A",
+      "en_linea": true,
+      "bateria_porcentaje": 88,
+      "ultima_conexion": "2026-12-10T12:55:00Z"
+    },
+    {
+      "id": "dis-002",
+      "nombre": "Luz Living 104-A",
+      "tipo": "luz_inteligente",
+      "ubicacion": "Habitación 104-A",
+      "en_linea": true,
+      "ultima_conexion": "2026-12-10T12:55:00Z"
+    }
+  ],
+  "consentimientos": [
+    {
+      "id": "con-001",
+      "residente_id": "res-001",
+      "otorgado_por_usuario_id": "usr-002",
+      "alcance": "asistente_voz",
+      "otorgado": true,
+      "actualizado_en": "2026-12-01T09:00:00Z"
+    }
+  ]
+}

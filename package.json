@@ -1,0 +1,14 @@
+{
+  "name": "sandy-monorepo",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "echo \"Sin paquetes TypeScript configurados aun\"",
+    "typecheck": "node -e \"const fs=require('fs'); const hasTs = fs.existsSync('packages/contratos/src') && fs.readdirSync('packages/contratos/src').some(f => f.endsWith('.ts')); if (!hasTs) { console.log('Sin archivos .ts aun; omitiendo typecheck'); process.exit(0); }\"",
+    "test": "echo \"Sin pruebas TypeScript configuradas aun\""
+  }
+}

@@ -1,0 +1,42 @@
+name: CI - Lint, Tipos y Pruebas
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  backend-hub:
+    name: Hub (Python / FastAPI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi uvicorn pydantic pytest ruff httpx
+      - name: Lint (Ruff)
+        run: ruff check .
+      - name: Pruebas (Pytest)
+        run: PYTHONPATH=services/hub pytest
+
+  monorepo-ts:
+    name: Monorepo TypeScript (Apps y Packages)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar estructura y proyectos TS
+        run: |
+          if [ -f "package.json" ]; then
+            corepack enable
+            pnpm install --no-frozen-lockfile
+            pnpm run lint --if-present
+            pnpm run typecheck --if-present
+            pnpm run test --if-present
+          else
+            echo "Estructura de carpetas lista; pendiente package.json raíz del equipo."
+          fi
