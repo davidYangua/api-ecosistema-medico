@@ -1,0 +1,13 @@
+services:
+  hub:
+    build:
+      context: .
+      dockerfile: services/hub/Dockerfile
+    container_name: sandy-hub-mock
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/hub:/app/services/hub
+      - ./packages/contratos:/app/packages/contratos
+    environment:
+      - MODO_HUB=simulado_nivel_1

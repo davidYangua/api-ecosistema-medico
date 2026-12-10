@@ -1,0 +1,33 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / TypeScript
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+
+# Secretos y variables de entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datos locales y bases de datos
+*.db
+*.sqlite
+*.sqlite3
+data/
+datos/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
